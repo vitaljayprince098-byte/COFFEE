@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brewed Coffee Co. | Sip. Relax. Enjoy.</title>
+  <meta name="description" content="Premium coffee, artisan pastries, and a cozy café experience. Est. 2024.">
+  <link rel="icon" href="logo.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loader">
+    <div class="loader-content">
+      <img src="logo.jpg" alt="Brewed Coffee Co." class="loader-logo">
+      <div class="loader-spinner"></div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="logo-link">
+        <img src="logo.jpg" alt="Brewed Coffee Co." class="nav-logo">
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#bestsellers">Best Sellers</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Contact</a>
+        <a href="#order" class="nav-cta">Order Online</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchBtn" aria-label="Search">
+          <i class="fas fa-search"></i>
+        </button>
+        <button class="icon-btn" id="cartBtn" aria-label="Cart">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="icon-btn" id="userBtn" aria-label="Account">
+          <i class="fas fa-user"></i>
+        </button>
+        <button class="icon-btn mobile-toggle" id="mobileToggle" aria-label="Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search Overlay -->
+  <div id="searchOverlay" class="overlay">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search coffee, pastries, more...">
+      <button id="closeSearch"><i class="fas fa-times"></i></button>
+    </div>
+  </div>
+
+  <!-- Cart Sidebar -->
+  <div id="cartSidebar" class="sidebar">
+    <div class="sidebar-header">
+      <h3>Your Order</h3>
+      <button id="closeCart"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="empty-cart">Your cart is empty. Add something delicious!</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="btn btn-primary" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" id="closeAuth"><i class="fas fa-times"></i></button>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Login</button>
+        <button class="auth-tab" data-tab="register">Register</button>
+      </div>
+      <form id="loginForm" class="auth-form active">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" required placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn btn-primary full-width">Sign In</button>
+      </form>
+      <form id="registerForm" class="auth-form">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" required placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" required placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn btn-primary full-width">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="modal">
+    <div class="modal-content checkout-content">
+      <button class="modal-close" id="closeCheckout"><i class="fas fa-times"></i></button>
+      <h2>Secure Checkout</h2>
+      <form id="checkoutForm">
+        <div class="checkout-grid">
+          <div class="checkout-section">
+            <h4>Contact Information</h4>
+            <div class="form-group">
+              <input type="email" placeholder="Email" required>
+            </div>
+            <div class="form-group">
+              <input type="tel" placeholder="Phone" required>
+            </div>
+          </div>
+          <div class="checkout-section">
+            <h4>Pickup or Delivery</h4>
+            <div class="radio-group">
+              <label><input type="radio" name="fulfillment" value="pickup" checked> Pickup</label>
+              <label><input type="radio" name="fulfillment" value="delivery"> Delivery</label>
+            </div>
+            <div class="form-group" id="addressGroup" style="display:none;">
+              <input type="text" placeholder="Delivery Address">
+            </div>
+          </div>
+          <div class="checkout-section">
+            <h4>Payment</h4>
+            <div class="form-group">
+              <input type="text" placeholder="Card Number" required>
+            </div>
+            <div class="form-row">
+              <input type="text" placeholder="MM/YY" required>
+              <input type="text" placeholder="CVC" required>
+            </div>
+          </div>
+        </div>
+        <div class="checkout-summary">
+          <p>Order Total: <strong id="checkoutTotal">$0.00</strong></p>
+          <button type="submit" class="btn btn-primary full-width">Place Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Est. 2024 • Premium Café</p>
+      <h1>Where Every Cup<br>Tells a Story</h1>
+      <p class="hero-sub">Artisan coffee, freshly baked pastries, and a warm atmosphere made for lingering.</p>
+      <div class="hero-ctas">
+        <a href="#menu" class="btn btn-primary">Explore Menu</a>
+        <a href="#order" class="btn btn-outline">Order Online</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- Featured Banner -->
+  <section class="featured-banner">
+    <div class="container">
+      <div class="banner-grid">
+        <div class="banner-item">
+          <i class="fas fa-coffee"></i>
+          <div>
+            <h4>Freshly Roasted</h4>
+            <p>Beans roasted in small batches</p>
+          </div>
+        </div>
+        <div class="banner-item">
+          <i class="fas fa-bread-slice"></i>
+          <div>
+            <h4>Baked Daily</h4>
+            <p>Pastries made every morning</p>
+          </div>
+        </div>
+        <div class="banner-item">
+          <i class="fas fa-leaf"></i>
+          <div>
+            <h4>Ethically Sourced</h4>
+            <p>Direct trade & sustainable</p>
+          </div>
+        </div>
+        <div class="banner-item">
+          <i class="fas fa-heart"></i>
+          <div>
+            <h4>Cozy Atmosphere</h4>
+            <p>Sip. Relax. Enjoy.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu" class="section menu-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">Our Offerings</p>
+        <h2>The Menu</h2>
+        <p class="section-desc">Crafted with care, from classic espresso to seasonal pastries.</p>
+      </div>
+
+      <div class="menu-tabs">
+        <button class="menu-tab active" data-category="all">All</button>
+        <button class="menu-tab" data-category="coffee">Coffee</button>
+        <button class="menu-tab" data-category="espresso">Espresso</button>
+        <button class="menu-tab" data-category="iced">Iced Coffee</button>
+        <button class="menu-tab" data-category="frappes">Frappes</button>
+        <button class="menu-tab" data-category="tea">Tea</button>
+        <button class="menu-tab" data-category="pastries">Pastries</button>
+        <button class="menu-tab" data-category="cakes">Cakes</button>
+        <button class="menu-tab" data-category="sandwiches">Sandwiches</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <!-- Products injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Best Sellers -->
+  <section id="bestsellers" class="section bestsellers-section">
+    <div class="container">
+      <div class="section-header light">
+        <p class="eyebrow">Customer Favorites</p>
+        <h2>Best Sellers</h2>
+        <p class="section-desc">The drinks and treats our community loves most.</p>
+      </div>
+      <div class="bestsellers-grid" id="bestsellersGrid">
+        <!-- Injected -->
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us -->
+  <section id="about" class="section about-section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80" alt="Barista pouring coffee">
+          <div class="about-badge">
+            <span>Est.</span>
+            <strong>2024</strong>
+          </div>
+        </div>
+        <div class="about-content">
+          <p class="eyebrow">Our Story</p>
+          <h2>Brewed with Passion</h2>
+          <p>Born from a love of slow mornings and perfect cups, Brewed Coffee Co. is a neighborhood café dedicated to exceptional coffee and warm hospitality.</p>
+          <p>We source specialty beans from ethical farms, roast them in small batches, and pair them with pastries baked fresh each dawn. Every detail—from the ceramic cups to the soft jazz playlist—is chosen to help you sip, relax, and enjoy.</p>
+          <div class="about-stats">
+            <div class="stat">
+              <strong>12+</strong>
+              <span>Signature Drinks</span>
+            </div>
+            <div class="stat">
+              <strong>30+</strong>
+              <span>Daily Bakes</span>
+            </div>
+            <div class="stat">
+              <strong>5★</strong>
+              <span>Guest Rating</span>
+            </div>
+          </div>
+          <a href="#contact" class="btn btn-primary">Visit Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="section gallery-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">Moments</p>
+        <h2>Gallery</h2>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item large">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&q=80" alt="Coffee pour">
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&q=80" alt="Croissants">
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1497935582031-027860100835?w=600&q=80" alt="Latte art">
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1485808191679-5f86510681a2?w=600&q=80" alt="Cafe interior">
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=80" alt="Espresso">
+        </div>
+        <div class="gallery-item large">
+          <img src="https://images.unsplash.com/photo-1442512595331-e89e7382450f?w=800&q=80" alt="Coffee beans">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="section testimonials-section">
+    <div class="container">
+      <div class="section-header light">
+        <p class="eyebrow">Kind Words</p>
+        <h2>What Our Guests Say</h2>
+      </div>
+      <div class="testimonials-slider">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"The best flat white I've had outside of Melbourne. Warm, inviting space and the almond croissant is pure perfection."</p>
+          <div class="testimonial-author">
+            <img src="https://i.pravatar.cc/80?img=12" alt="Sarah">
+            <div>
+              <strong>Sarah M.</strong>
+              <span>Regular Guest</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Brewed has become my remote office. Great Wi-Fi, exceptional pour-overs, and the staff remembers my order. Highly recommend."</p>
+          <div class="testimonial-author">
+            <img src="https://i.pravatar.cc/80?img=32" alt="James">
+            <div>
+              <strong>James T.</strong>
+              <span>Freelancer</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Took my parents here for brunch. The avocado toast and iced oat latte were hits. Beautiful interior and thoughtful service."</p>
+          <div class="testimonial-author">
+            <img src="https://i.pravatar.cc/80?img=25" alt="Emily">
+            <div>
+              <strong>Emily R.</strong>
+              <span>First-time Visitor</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Order Online Teaser -->
+  <section id="order" class="section order-section">
+    <div class="container">
+      <div class="order-content">
+        <p class="eyebrow">Convenient</p>
+        <h2>Order Online</h2>
+        <p>Skip the line. Order ahead for pickup or delivery and enjoy your favorites without the wait.</p>
+        <a href="#menu" class="btn btn-primary">Browse Menu & Order</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section contact-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">Find Us</p>
+        <h2>Visit & Contact</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="info-block">
+            <h4><i class="fas fa-map-marker-alt"></i> Location</h4>
+            <p>124 Roastery Lane<br>Portland, OR 97205</p>
+          </div>
+          <div class="info-block">
+            <h4><i class="fas fa-clock"></i> Hours</h4>
+            <p>Mon – Fri: 7:00 AM – 7:00 PM<br>
+               Sat – Sun: 8:00 AM – 6:00 PM</p>
+          </div>
+          <div class="info-block">
+            <h4><i class="fas fa-phone"></i> Phone</h4>
+            <p>(503) 555-0192</p>
+          </div>
+          <div class="info-block">
+            <h4><i class="fas fa-envelope"></i> Email</h4>
+            <p>hello@brewedcoffeeco.com</p>
+          </div>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div class="contact-form-wrap">
+          <form id="contactForm" class="contact-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Name</label>
+                <input type="text" required placeholder="Your name">
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" required placeholder="you@example.com">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Subject</label>
+              <input type="text" required placeholder="How can we help?">
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea rows="5" required placeholder="Your message..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+      </div>
+      <div class="map-container">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2795.372!2d-122.678!3d45.523!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDXCsDMxJzIyLjgiTiAxMjLCsDQwJzQwLjgiVw!5e0!3m2!1sen!2sus!4v1620000000000!5m2!1sen!2sus" 
+          width="100%" 
+          height="350" 
+          style="border:0; border-radius: 12px;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="newsletter-content">
+        <div>
+          <h3>Stay in the Loop</h3>
+          <p>Seasonal drinks, new pastries, and exclusive offers—straight to your inbox.</p>
+        </div>
+        <form id="newsletterForm" class="newsletter-form">
+          <input type="email" placeholder="Your email address" required>
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="logo.jpg" alt="Brewed Coffee Co." class="footer-logo">
+          <p>Sip. Relax. Enjoy.</p>
+          <div class="footer-social">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Explore</h4>
+          <a href="#home">Home</a>
+          <a href="#menu">Menu</a>
+          <a href="#about">About</a>
+          <a href="#gallery">Gallery</a>
+        </div>
+        <div class="footer-links">
+          <h4>Order</h4>
+          <a href="#menu">Coffee</a>
+          <a href="#menu">Pastries</a>
+          <a href="#order">Order Online</a>
+          <a href="#contact">Locations</a>
+        </div>
+        <div class="footer-links">
+          <h4>Support</h4>
+          <a href="#contact">Contact</a>
+          <a href="#">FAQ</a>
+          <a href="#">Careers</a>
+          <a href="#">Privacy</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024–2026 Brewed Coffee Co. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
